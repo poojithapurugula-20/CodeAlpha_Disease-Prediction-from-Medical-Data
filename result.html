@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>Disease Prediction System</h1>
+</header>
+
+<div class="container">
+
+    <div class="result-box">
+
+        <h2>Prediction Result</h2>
+
+        {% if prediction == "Disease Detected" %}
+
+            <div class="danger">
+                <h3>⚠ Disease Detected</h3>
+                <p>
+                    Based on the entered medical information,
+                    the patient may have a higher risk of heart disease.
+                </p>
+            </div>
+
+        {% else %}
+
+            <div class="safe">
+                <h3>✅ No Disease Detected</h3>
+                <p>
+                    Based on the entered medical information,
+                    the patient appears to have a lower risk of heart disease.
+                </p>
+            </div>
+
+        {% endif %}
+
+        <br>
+
+        <a href="/predict">
+            <button>Predict Again</button>
+        </a>
+
+        <a href="/">
+            <button>Home</button>
+        </a>
+
+    </div>
+
+</div>
+
+<footer>
+    <p>&copy; 2026 Disease Prediction System | CodeAlpha Task 4</p>
+</footer>
+
+</body>
+</html>
